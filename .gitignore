@@ -8,3 +8,5 @@ dist
 *.db-* 
 .netlify 
 .vercel 
+AGENTS.md
+src/mastra/public/*

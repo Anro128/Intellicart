@@ -5,14 +5,19 @@ import { LibSQLStore } from '@mastra/libsql';
 import { DuckDBStore } from "@mastra/duckdb";
 import { MastraCompositeStore } from '@mastra/core/storage';
 import { Observability, DefaultExporter, CloudExporter, SensitiveDataFilter } from '@mastra/observability';
-import { weatherWorkflow } from './workflows/weather-workflow';
-import { weatherAgent } from './agents/weather-agent';
-import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
+
+// ── Product Search multi-agent system ───────────────────────────────────────
+import { productSearchWorkflow } from './workflows/product-search-workflow';
+import { productSearchSupervisor } from './agents/product-search-supervisor';
 
 export const mastra = new Mastra({
-  workflows: { weatherWorkflow },
-  agents: { weatherAgent },
-  scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
+  workflows: {
+    productSearchWorkflow,
+  },
+  agents: {
+    productSearchSupervisor,
+  },
+  scorers: { },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
     default: new LibSQLStore({
